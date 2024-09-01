@@ -1,0 +1,28 @@
+{
+    "extract_flat": "discard_in_playlist",
+    "fragment_retries": 10,
+    "ignoreerrors": "only_download",
+    "outtmpl": {
+        "default": "%(title)s.%(ext)s",
+        "pl_thumbnail": ""
+    },
+    "paths": {
+        "home": "/sdcard/Download"
+    },
+    "postprocessors": [
+        {
+            "already_have_thumbnail": false,
+            "key": "EmbedThumbnail"
+        },
+        {
+            "key": "FFmpegConcat",
+            "only_multi_video": true,
+            "when": "playlist"
+        }
+    ],
+    "restrictfilenames": true,
+    "retries": 10,
+    "updatetime": false,
+    "windowsfilenames": true,
+    "writethumbnail": true
+}

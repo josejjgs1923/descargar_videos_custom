@@ -1,0 +1,41 @@
+{
+    "extract_flat": "discard_in_playlist",
+    "format": "m4a/bestaudio/best",
+    "fragment_retries": 10,
+    "ignoreerrors": "only_download",
+    "outtmpl": {
+        "default": "%(artist)s - %(title)s.%(ext)s",
+        "pl_thumbnail": ""
+    },
+    "paths": {
+        "home": "/sdcard/Download"
+    },
+    "postprocessors": [
+        {
+            "add_chapters": false,
+            "add_infojson": "if_exists",
+            "add_metadata": true,
+            "key": "FFmpegMetadata"
+        },
+        {
+            "key": "FFmpegExtractAudio",
+            "nopostoverwrites": false,
+            "preferredcodec": "m4a",
+            "preferredquality": "5"
+        },
+        {
+            "already_have_thumbnail": false,
+            "key": "EmbedThumbnail"
+        },
+        {
+            "key": "FFmpegConcat",
+            "only_multi_video": true,
+            "when": "playlist"
+        }
+    ],
+    "restrictfilenames": true,
+    "retries": 10,
+    "updatetime": false,
+    "windowsfilenames": true,
+    "writethumbnail": true
+}
