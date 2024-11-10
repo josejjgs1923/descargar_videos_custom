@@ -21,17 +21,13 @@ RUTA_OPTS_MUSICA = config / 'musica_opts.json'
 
 def abrir_json(nombre):
     match nombre:
-
         case 'v' | 'video':
-
             archivo = RUTA_OPTS_VIDEO
 
         case 'm' | 'musica':
-
             archivo = RUTA_OPTS_MUSICA
 
         case _:
-
             archivo = RUTA_OPTS_VIDEO
 
     nvim(archivo)
@@ -44,7 +40,6 @@ def obtener_postprocessor_dict(metadata_dict, opts):
     ]
 
     if opts['musica']:
-
         acciones += [
             (MetadataParserPP.replacer, campo, r'(.|\n)*', '')
             for campo in ('webpage_url', 'description')
@@ -67,7 +62,6 @@ def procesar_urls(opts_urls, ruta_opts_yt_dlp, global_opts):
     plantilla_default = opts_yt_dlp['outtmpl']['default']
 
     for conjunto in opts_urls:
-
         nombre = conjunto['nombre']
 
         opts_yt_dlp['outtmpl']['default'] = (
@@ -77,7 +71,6 @@ def procesar_urls(opts_urls, ruta_opts_yt_dlp, global_opts):
         metadata = conjunto['metadata']
 
         if metadata is not None:
-
             opts_yt_dlp['postprocessors'].append(
                 obtener_postprocessor_dict(metadata, conjunto)
             )
@@ -92,10 +85,8 @@ def procesar_urls(opts_urls, ruta_opts_yt_dlp, global_opts):
         with YoutubeDL(opts_yt_dlp) as ydl:
             ydl.download([conjunto['url']])
 
-
 def conseguir_parser():
     class validar_metadata(Action):
-
         campos_validos = (
             'title',
             'artist',
@@ -106,7 +97,6 @@ def conseguir_parser():
         )
 
         def __call__(self, parser, namespace, values: list[str], option_string=None):  # type: ignore
-
             campo, valor = values
 
             if values[0] in self.campos_validos:
@@ -127,7 +117,6 @@ def conseguir_parser():
                 )
 
     def crear_formato(nombre):
-
         return f'{nombre}.%(ext)s'
 
     media_parser = ParserArgumentosSeguidores(
@@ -179,7 +168,6 @@ def conseguir_parser():
 
     return media_parser
 
-
 def main():
     media_parser = conseguir_parser()
 
@@ -194,7 +182,6 @@ def main():
     opts_urls_musica = []
 
     for conjunto in opts.url:
-
         if conjunto['musica']:
             opts_urls_musica.append(conjunto)
         else:
