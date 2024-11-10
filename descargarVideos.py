@@ -5,19 +5,19 @@ descargar videos o musica de las urls dadas, formatear por medio de opciones ind
 
 from argparse import Action
 import json
+from pathlib import Path
 from yt_dlp import YoutubeDL
 from yt_dlp.postprocessor import MetadataParserPP
 
 from recetas.recetas_argparse import ParserArgumentosSeguidores
-from system_admin.files import nvim, CrearScripts
+from system_admin.files import nvim
 
 # from pprint import pprint
 
+config = Path(__file__).resolve().parent / "config"
 
-RUTA_OPTS_VIDEO = CrearScripts.DATOS_PY.value / 'video_opts.json'
-
-RUTA_OPTS_MUSICA = CrearScripts.DATOS_PY.value / 'musica_opts.json'
-
+RUTA_OPTS_VIDEO = config / 'video_opts.json'
+RUTA_OPTS_MUSICA = config / 'musica_opts.json'
 
 def abrir_json(nombre):
     match nombre:
