@@ -120,7 +120,7 @@ def conseguir_parser():
         return f'{nombre}.%(ext)s'
 
     media_parser = ParserArgumentosSeguidores(
-        nombre_posicionales='url', description=__doc__
+        nombre_posicionales='url', description=__doc__, fromfile_prefix_chars="@",
     )
 
     # opciones generales
