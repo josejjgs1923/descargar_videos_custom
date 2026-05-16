@@ -11,6 +11,7 @@ from yt_dlp.postprocessor import MetadataParserPP
 
 from recetas.recetas_argparse import ParserArgumentosSeguidores
 from system_admin.files import nvim
+from typing import Any
 
 # from pprint import pprint
 
@@ -171,7 +172,7 @@ def conseguir_parser():
 def main():
     media_parser = conseguir_parser()
 
-    opts = media_parser.parse_args()
+    opts: Any = media_parser.parse_args()
 
     if opts.config is not None:
         abrir_json(opts.config)
@@ -181,7 +182,7 @@ def main():
     opts_urls_videos = []
     opts_urls_musica = []
 
-    for conjunto in opts.url:
+    for conjunto in opts:
         if conjunto['musica']:
             opts_urls_musica.append(conjunto)
         else:
