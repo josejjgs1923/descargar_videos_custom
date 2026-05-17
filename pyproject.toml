@@ -1,0 +1,35 @@
+[project]
+name = "descargar-videos"
+version = "0.1.0"
+description = "Descargador personal de videos en lote"
+readme = "README.md"
+requires-python = ">=3.11"
+
+dependencies = [
+  "recetas",
+  "system_admin",
+  "yt_dlp>=2026.2.7.233648.dev0"
+]
+
+[tool.uv.sources]
+system_admin = { path = "../system_admin", editable = true }
+recetas = { path = "../recetas", editable = true }
+
+[project.scripts]
+descargarVideos = "descargar_videos.cli:main"
+descargarVideos_api = "descargar_videos.cli_to_api:main"
+
+
+[project.optional-dependencies]
+dev = [
+    "ipdb",
+    "ipython==9.2.0",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
